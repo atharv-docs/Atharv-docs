@@ -1,0 +1,32 @@
+{
+  "username": "atharv-docs",
+  "name": "Atharv",
+  "fullName": "Atharv Gupta",
+  "role": "CS & AI student at NST-RU",
+  "location": "India",
+  "about": [
+    ["Build this profile from contribution squares", "Dec 2026"],
+    ["Compare PageRank with word frequency in MiniGoogle", "Nov 2026"],
+    ["Lead technology at Arogyam Foundation", "Jul 2026"],
+    ["Explain medical reports in Hindi and English", "Jun 2026"]
+  ],
+  "focus": "Exploring agentic AI and digital coworkers",
+  "stack": [
+    ["Python","Python"], ["C++","Cplusplus"], ["TypeScript","Typescript"], ["JavaScript","Javascript"],
+    ["React","React"], ["Next.js","Nextdotjs"], ["Node.js","Nodedotjs"], ["Flask","Flask"],
+    ["OpenCV","Opencv"], ["TensorFlow","Tensorflow"], ["Arduino","Arduino"], ["Raspberry Pi","Raspberrypi"],
+    ["MongoDB","Mongodb"], ["Supabase","Supabase"], ["Docker","Docker"], ["Git","Git"]
+  ],
+  "projects": [
+    {"repo":"MiniGoogle","description":"Run one search and see how PageRank and word frequency rank the same pages.","language":"TypeScript","tags":["React","PageRank"]},
+    {"repo":"Roast-My-Github","description":"Roast a public commit history or pit two profiles against each other.","language":"TypeScript","tags":["Next.js","Groq"]},
+    {"repo":"Medical-Report-Summarizer","description":"Read a report from an image and explain it in English or Hindi.","language":"HTML","tags":["Flask","OCR","Ollama"]},
+    {"repo":"LoveMeNot-oled_animation","description":"Play a 247-frame animation on an ESP32-C3 with a 128 × 64 OLED.","language":"C++","tags":["Arduino","SSD1306"]}
+  ],
+  "links": [
+    ["Instagram","https://instagram.com/atharvsaidwhat"],
+    ["GitHub","https://github.com/atharv-docs"],
+    ["LinkedIn","https://linkedin.com/in/atharv-gupta2008"],
+    ["Email","mailto:atharv.1atharv.1@gmail.com"]
+  ]
+}
