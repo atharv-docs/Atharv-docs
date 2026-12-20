@@ -1,44 +1,30 @@
-name: Profile cards
+name: Profile preview
 on:
-  schedule:
-    - cron: '17 19 * * *'
-  workflow_dispatch:
   push:
-    branches: [main, profile-cards]
-    paths:
-      - 'profile/**'
-      - '!profile/cards/**'
-      - 'package*.json'
-      - '.github/workflows/profile-cards.yml'
+    branches: [profile-cards]
 permissions:
-  contents: write
-concurrency:
-  group: profile-${{ github.ref }}
-  cancel-in-progress: false
+  contents: read
 jobs:
-  render:
+  preview:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Load public GitHub activity
-        if: hashFiles('profile/fetch.mjs') != ''
+      - run: npm ci --ignore-scripts
+      - name: Get public activity
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run fetch
-      - name: Render and validate
-        if: hashFiles('profile/render.mjs') != ''
-        run: |
-          npm run render
-          npm test
-          git add README.md profile/cards/
-      - name: Save changes
-        run: |
-          git diff --cached --quiet && exit 0
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh profile cards'
-          git push
+      - run: npm run render && npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profile-preview
+          retention-days: 2
+          path: |
+            README.md
+            profile/cards/
