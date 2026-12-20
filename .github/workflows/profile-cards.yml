@@ -24,9 +24,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: |
-          if [ ! -f package-lock.json ]; then npm install --package-lock-only --ignore-scripts; fi
-          npm ci --ignore-scripts
       - name: Load public GitHub activity
         if: hashFiles('profile/fetch.mjs') != ''
         env:
@@ -40,7 +37,6 @@ jobs:
           git add README.md profile/cards/
       - name: Save changes
         run: |
-          git add package-lock.json
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
