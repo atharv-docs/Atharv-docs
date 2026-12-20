@@ -6,6 +6,16 @@ const panels=['dark','light'].map(theme=>{
   return '<section id="'+theme+'"><main>'+markup+'</main></section>';
 });
 const html='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Profile preview</title><style>body{margin:0;background:#0d1117;font:15px monospace}nav{position:sticky;top:0;text-align:center;padding:12px;background:#24282e}nav a{color:white;margin:16px}section{padding:20px 12px;scroll-margin-top:40px}#light{background:white}main{max-width:830px;margin:auto}p{margin:0 0 12px}img{vertical-align:middle}</style><nav><a href="#dark">Dark</a><a href="#light">Light</a></nav>'+panels.join('');
+if(process.argv.includes('--export')){
+  let out=html;
+  for(const file of await fs.readdir('profile/cards')){
+    if(!file.endsWith('.svg')) continue;
+    const bytes=await fs.readFile('profile/cards/'+file);
+    out=out.replaceAll('src="profile/cards/'+file+'"','src="data:image/svg+xml;base64,'+bytes.toString('base64')+'"');
+  }
+  await fs.writeFile('preview.html',out);
+  process.exit(0);
+}
 const server=http.createServer(async(req,res)=>{
   if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html'});return res.end(html)}
   if(/^\/profile\/cards\/[a-z0-9-]+\.svg$/.test(req.url)){

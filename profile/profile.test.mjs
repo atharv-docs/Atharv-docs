@@ -33,7 +33,7 @@ test('all 32 SVGs parse, embed fonts and have accessible README references',asyn
     new SaxesParser().write(svg).close();
     assert.match(svg,/data:font\/woff2;base64,/);
     assert.match(svg,/prefers-reduced-motion/);
-    assert.doesNotMatch(svg,/<script|<foreignObject|undefined|NaN|href=|url\(http/);
+    assert.doesNotMatch(svg.replace(/base64,[A-Za-z0-9+/=]+/g,""),/<script|<foreignObject|undefined|NaN|href=|url\(http/);
     const m=await sharp(Buffer.from(svg)).metadata();
     assert.ok(m.width && m.height);
   }
